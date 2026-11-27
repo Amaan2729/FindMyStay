@@ -25,7 +25,10 @@ const httpServer = createServer(app);
 // Middleware
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || true,
+    origin: (process.env.CORS_ORIGIN || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean),
     credentials: true,
     allowedHeaders: ["Content-Type", "Authorization"],
   })
